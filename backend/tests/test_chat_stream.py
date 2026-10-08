@@ -2,6 +2,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock
 
 from fastapi.testclient import TestClient
 
@@ -16,7 +17,7 @@ from app import create_app
 
 class ChatStreamApiTests(unittest.TestCase):
     def setUp(self):
-        self.client = TestClient(create_app())
+        self.client = TestClient(create_app(records=MagicMock()))
 
     def tearDown(self):
         self.client.close()

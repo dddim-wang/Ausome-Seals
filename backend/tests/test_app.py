@@ -2,7 +2,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
@@ -17,7 +17,7 @@ from app import create_app
 
 class ApiTestCase(unittest.TestCase):
     def setUp(self):
-        self.app = create_app()
+        self.app = create_app(records=MagicMock())
         self.client = TestClient(self.app)
 
     def tearDown(self):

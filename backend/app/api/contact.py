@@ -26,13 +26,17 @@ async def contact(request: Request, payload: ContactInquiry):
         datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     )
 
+    records = request.app.state.records
+    record_id = await run_in_threadpool(records.save_inquiry, inquiry)
     try:
         await run_in_threadpool(send_contact_email, inquiry)
     except Exception:
         logger.exception("Unable to send contact email")
+        await run_in_threadpool(records.finish_inquiry, record_id, "failed")
         return JSONResponse(
             status_code=503,
             content={"error": "unable to send contact email"},
         )
 
+    await run_in_threadpool(records.finish_inquiry, record_id, "sent")
     return {"message": "Inquiry received"}

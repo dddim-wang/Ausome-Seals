@@ -1,25 +1,39 @@
 import os
+import logging
+from contextlib import asynccontextmanager
+
+import psycopg
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.concurrency import run_in_threadpool
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.ai import create_ai_service
 from app.api import chat_router, contact_router, system_router
 from app.extensions import limiter
+from app.storage import RecordStore
 
 
-def create_app() -> FastAPI:
+def create_app(records=None) -> FastAPI:
     load_dotenv()
+
+    record_store = records if records is not None else RecordStore()
+
+    @asynccontextmanager
+    async def lifespan(app):
+        await run_in_threadpool(record_store.initialize)
+        yield
 
     app = FastAPI(
         title="Ausome Seals API",
         version="0.1.0",
         docs_url="/docs",
         redoc_url="/redoc",
+        lifespan=lifespan,
     )
 
     frontend_origins = [
@@ -48,8 +62,14 @@ def create_app() -> FastAPI:
         return await call_next(request)
 
     app.state.limiter = limiter
+    app.state.records = record_store
     app.state.ai_service = create_ai_service()
     app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+    @app.exception_handler(psycopg.Error)
+    async def storage_unavailable(request, exc):
+        logging.getLogger(__name__).error("Database operation failed: %s", type(exc).__name__)
+        return JSONResponse(status_code=503, content={"error": "record storage is temporarily unavailable"})
 
     app.include_router(system_router)
     app.include_router(contact_router)
