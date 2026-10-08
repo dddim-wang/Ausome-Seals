@@ -197,8 +197,31 @@ Run backend tests with `python -m unittest discover -s tests` from `backend`.
 API tests use a mock record store. Set `TEST_DATABASE_URL` to a **dedicated test
 database** to additionally run the PostgreSQL round-trip test; it creates tables
 and deletes only its own inserted records. Without that variable the database
-integration test is skipped. Future schema changes require explicit migrations;
-startup initialization does not alter existing columns.
+integration tests are skipped.
+
+### Automatic retention
+
+The backend deletes **chat request records older than 180 days** and **contact
+inquiries older than 60 days**, measured from `created_at` using the database's
+UTC time. Records exactly at the cutoff are retained until a later pass. Cleanup
+runs in the background on backend startup, then every 24 hours after each run.
+No Railway cron service or extra environment variable is required. The backend
+must be running; if Railway sleeps/stops it, cleanup resumes on the next startup.
+
+Expired records are permanently deleted regardless of status. Recent records
+are not deleted due to storage pressure. Cleanup commits in batches of 1,000,
+up to 100,000 records per table per run; a larger backlog drains across runs.
+A PostgreSQL advisory lock prevents simultaneous cleanup by multiple workers.
+Errors are logged and retried on the next scheduled pass without stopping the API.
+
+Standard VACUUM runs on tables that had deletions so future writes can reuse
+space. It may not lower Railway's used-disk display. Leave PostgreSQL autovacuum
+enabled. Time-based retention does not guarantee that the volume cannot fill
+within the retention period.
+
+This policy applies to stored request snapshots: a newer chat snapshot may
+contain earlier conversation text. It does not remove delivered emails from
+mailboxes or records from existing database backups.
 
 ## Contact Form Email
 

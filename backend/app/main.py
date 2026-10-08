@@ -1,5 +1,6 @@
 import os
 import logging
+import asyncio
 from contextlib import asynccontextmanager
 
 import psycopg
@@ -16,6 +17,7 @@ from app.ai import create_ai_service
 from app.api import chat_router, contact_router, system_router
 from app.extensions import limiter
 from app.storage import RecordStore
+from app.retention import retention_loop
 
 
 def create_app(records=None) -> FastAPI:
@@ -26,7 +28,13 @@ def create_app(records=None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
         await run_in_threadpool(record_store.initialize)
-        yield
+        stop = asyncio.Event()
+        cleanup_task = asyncio.create_task(retention_loop(record_store, stop))
+        try:
+            yield
+        finally:
+            stop.set()
+            await cleanup_task
 
     app = FastAPI(
         title="Ausome Seals API",
