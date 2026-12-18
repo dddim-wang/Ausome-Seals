@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "ru", label: "Русский", htmlLang: "ru" },
   site: {
+    certificationTitle: "Сертификаты ISO",
+    certificateNames: ["Менеджмент качества", "Экологический менеджмент", "Охрана труда и безопасность"],
     brandSubtitle: "Уплотнительные решения для прокатных станов",
     seoTitle: "Ausome Seals | Уплотнения прокатных станов",
     seoDescription: "Усиленные масляные и водяные уплотнения, армированные тканью и разрезные уплотнения, а также изделия на заказ для сталепрокатных станов.",

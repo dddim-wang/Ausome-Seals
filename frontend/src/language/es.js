@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "es", label: "Español", htmlLang: "es" },
   site: {
+    certificationTitle: "Certificaciones ISO",
+    certificateNames: ["Gestión de la calidad", "Gestión ambiental", "Seguridad y salud en el trabajo"],
     brandSubtitle: "Soluciones de sellado para laminadores",
     seoTitle: "Ausome Seals | Sellos para laminadores",
     seoDescription: "Retenes de aceite, sellos de agua, sellos reforzados con tejido, sellos partidos y productos personalizados para laminadores de acero.",

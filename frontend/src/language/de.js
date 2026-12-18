@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "de", label: "Deutsch", htmlLang: "de" },
   site: {
+    certificationTitle: "ISO-Zertifizierungen",
+    certificateNames: ["Qualitätsmanagement", "Umweltmanagement", "Sicherheit und Gesundheit bei der Arbeit"],
     brandSubtitle: "Dichtungslösungen für Walzwerke",
     seoTitle: "Ausome Seals | Walzwerksdichtungen",
     seoDescription: "Hochleistungs-Öldichtungen, Wasserdichtungen, gewebeverstärkte und geteilte Dichtungen sowie Sonderlösungen für Stahlwalzwerke.",

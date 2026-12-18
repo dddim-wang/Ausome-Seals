@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "zh", label: "中文", htmlLang: "zh-CN" },
   site: {
+    certificationTitle: "管理体系认证",
+    certificateNames: ["质量管理体系", "环境管理体系", "职业健康安全管理体系"],
     brandSubtitle: "轧机密封解决方案",
     seoTitle: "Ausome Seals | 轧机用密封件",
     seoDescription: "面向钢铁轧机的重载油封、水封、夹布密封、剖分式密封及定制密封产品。",

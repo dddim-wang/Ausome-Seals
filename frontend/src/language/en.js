@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "en", label: "English", htmlLang: "en" },
   site: {
+    certificationTitle: "Management System Certifications",
+    certificateNames: ["Quality Management", "Environmental Management", "Occupational Health and Safety"],
     brandSubtitle: "Rolling Mill Sealing Solutions",
     seoTitle: "Ausome Seals | Rolling Mill Seals",
     seoDescription: "Heavy-duty oil seals, water seals, fabric-reinforced seals, split seals, and custom sealing products for steel rolling mills.",

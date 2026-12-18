@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "ja", label: "日本語", htmlLang: "ja" },
   site: {
+    certificationTitle: "ISO認証",
+    certificateNames: ["品質マネジメント", "環境マネジメント", "労働安全衛生マネジメント"],
     brandSubtitle: "圧延機向けシーリングソリューション",
     seoTitle: "Ausome Seals | 圧延機用シール",
     seoDescription: "鉄鋼圧延機向けの高耐久オイルシール、ウォーターシール、布補強シール、分割シール、カスタムシール製品。",

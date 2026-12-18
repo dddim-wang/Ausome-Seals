@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "id", label: "Bahasa Indonesia", htmlLang: "id" },
   site: {
+    certificationTitle: "Sertifikasi ISO",
+    certificateNames: ["Manajemen Mutu", "Manajemen Lingkungan", "Keselamatan dan Kesehatan Kerja"],
     brandSubtitle: "Solusi Seal untuk Rolling Mill",
     seoTitle: "Ausome Seals | Seal Rolling Mill",
     seoDescription: "Oil seal tugas berat, water seal, seal berpenguat kain, split seal, dan produk seal khusus untuk rolling mill baja.",

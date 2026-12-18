@@ -3,6 +3,8 @@ import defineLanguage from "./defineLanguage";
 export default defineLanguage({
   meta: { code: "fr", label: "Français", htmlLang: "fr" },
   site: {
+    certificationTitle: "Certifications ISO",
+    certificateNames: ["Management de la qualité", "Management environnemental", "Santé et sécurité au travail"],
     brandSubtitle: "Solutions d'étanchéité pour laminoirs",
     seoTitle: "Ausome Seals | Joints pour laminoirs",
     seoDescription: "Joints d'huile, joints d'eau, joints renforcés de tissu, joints fendus et produits sur mesure pour laminoirs sidérurgiques.",

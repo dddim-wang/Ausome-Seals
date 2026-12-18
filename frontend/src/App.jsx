@@ -582,6 +582,38 @@ function AboutSection({ t }) {
   );
 }
 
+function CertificationsSection({ t, lang }) {
+  const versions = lang === "zh" ? ["ZH", "EN"] : ["EN", "ZH"];
+  return (
+    <section id="certifications" className="certifications" aria-labelledby="certifications-title">
+      <div className="container">
+        <h2 id="certifications-title">{t.certificationTitle}</h2>
+        <div className="certificate-groups">
+          {["9001", "14001", "45001"].map((standard, index) => (
+            <div className="certificate-group" key={standard}>
+              <h3>ISO {standard}</h3>
+              <div className="certificate-name">{t.certificateNames[index]}</div>
+              <div className="certificate-grid">
+                {versions.map(version => {
+                  const path = `/certificates/ISO-${standard}-${version}`;
+                  return (
+                    <a key={path} className="certificate" href={path + ".pdf"}
+                      hrefLang={version.toLowerCase()} aria-label={`ISO ${standard} (${version} PDF)`}
+                      target="_blank" rel="noopener noreferrer" title={t.certificateNames[index]}>
+                      <img loading="lazy" width="56" height="79" src={path + ".jpg"} alt="" />
+                      <span lang={version.toLowerCase()}>{version === "ZH" ? "中文" : "English"}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ContactSection({ t }) {
   const [status, setStatus] = useState("");
   const [statusKind, setStatusKind] = useState("info");
@@ -927,6 +959,7 @@ function App() {
       <ApplicationSection t={t} />
       <CooperationSection t={t} />
       <AboutSection t={t} />
+      <CertificationsSection t={t} lang={lang} />
       <ContactSection t={t} />
       <Footer t={t} />
       <ChatWidget lang={lang} />
